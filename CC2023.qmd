@@ -2,7 +2,6 @@
 title: "#30DayChartChallenge"
 format:
   html: 
-    fontsize: 1.3em
     linestretch: 1.8
     linkcolor: '#117864'
     monobackgroundcolor: '#C8EEDF' 

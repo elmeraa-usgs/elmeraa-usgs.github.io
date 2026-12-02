@@ -97,6 +97,8 @@ ggplot() +
 
 ```{r,  warning=FALSE, message = FALSE}
 # interactive view
+# store points in a separate FlatGeobuf file instead of inlining them in the HTML
+mapview::mapviewOptions(fgb = TRUE)
 mapview::mapview(capy_sf, alpha = 0.5, col.regions ="#4a6741", cex = 3,
-                 map.types = c("CartoDB.Positron"))
+                 map.types = c("Esri.WorldGrayCanvas"))
 ```

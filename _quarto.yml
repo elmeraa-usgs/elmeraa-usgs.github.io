@@ -9,8 +9,6 @@ website:
       right: 
         - icon: github
           href: https://github.com/elmeraa-usgs
-        - icon: twitter 
-          href: https://twitter.com/EAzadpour
   title: "Elmera Azadpour"
   navbar:
     right:
@@ -30,8 +28,6 @@ website:
         href: social_media.qmd      
       - icon: github
         href: https://github.com/elmeraa-usgs
-      - icon: twitter
-        href: https://twitter.com/EAzadpour
   cookie-consent:
     type: implied
     style: headline
@@ -43,7 +39,7 @@ website:
 format:
   html:
     theme:
-      light: [cosmo, ember.scss]
-      dark: [darkly, ember.scss]
+      light: [cosmo, ember.scss, header-light.scss]
+      dark: [darkly, ember.scss, header-dark.scss]
 editor: visual
 

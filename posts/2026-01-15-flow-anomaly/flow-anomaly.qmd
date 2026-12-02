@@ -73,7 +73,17 @@ head(dv, n = 5)
 
 Using [mapview](https://github.com/r-spatial/mapview), you can take a gander at the location of the streamgage on the Potomac River, Maryland. 
 ```{r}
-mapview(slice_head(dv, n = 1))
+gage <- slice_head(dv, n = 1)
+gage_xy <- st_coordinates(st_transform(gage, 4326))
+
+gage_map <- mapview(gage,
+        map.types = c("Esri.WorldGrayCanvas", "OpenStreetMap", "Esri.WorldImagery", "OpenTopoMap"))
+
+# zoom out a bit around the gage so the surrounding area is visible
+gage_map@map |>
+  leaflet::fitBounds(
+    lng1 = gage_xy[1] - 0.25, lat1 = gage_xy[2] - 0.15,
+    lng2 = gage_xy[1] + 0.25, lat2 = gage_xy[2] + 0.15)
 ```
 
 ### Prepare daily anomalies within each year
@@ -166,6 +176,8 @@ Since the final figure is assembled with [`cowplot`](https://cran.r-project.org/
 #'
 get_legend_non0 <- function(plot) {
   legends <- cowplot::get_plot_component(plot, "guide-box", return_all = TRUE)
+  # a single match comes back as a bare grob rather than a list, so wrap it
+  if (inherits(legends, "grob")) legends <- list(legends)
   non0_idx <- which(!purrr::map_lgl(legends, ~ inherits(., what = "zeroGrob")))
   
   if (length(non0_idx) == 0) {

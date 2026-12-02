@@ -111,7 +111,20 @@ ggplot()  +
 # Interactive view of Bigfoot sightings
 
 ```{r,  warning=FALSE, message = FALSE}
-mapview::mapview(bigfoot_sf, alpha = 0.5, col.regions ="darkgreen",
+# store points in a separate FlatGeobuf file instead of inlining them in the HTML
+mapview::mapviewOptions(fgb = TRUE)
+bigfoot_map <- mapview::mapview(bigfoot_sf, alpha = 0.5, col.regions ="darkgreen",
                  layer.name = "Bigfoot Sightings from 1869-2023",
-                 map.types = c("CartoDB.DarkMatter", "Esri.WorldImagery"))
+                 map.types = c("Esri.WorldImagery"))
+
+# add Esri's dark gray canvas as the default basemap (no API key needed)
+bigfoot_map@map |>
+  leaflet::addTiles(
+    urlTemplate = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    attribution = "Tiles &copy; Esri",
+    group = "Esri.WorldDarkGray") |>
+  leaflet::addLayersControl(
+    baseGroups = c("Esri.WorldDarkGray", "Esri.WorldImagery"),
+    overlayGroups = "Bigfoot Sightings from 1869-2023",
+    position = "topleft")
 ```
